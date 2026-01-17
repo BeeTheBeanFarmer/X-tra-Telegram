@@ -35,11 +35,7 @@ class DevelopmentConfig(Config):
 class ProductionConfig(Config):
     """Production configuration."""
     DEBUG = False
-    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL')
-
-    # Ensure required env vars are set in production
-    if not SQLALCHEMY_DATABASE_URI:
-        raise ValueError("DATABASE_URL must be set in production")
+    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL', '')
 
 
 class TestingConfig(Config):
